@@ -24,7 +24,7 @@ export type LegalDoc = { title: string; updated: string; sections: Section[] };
 export const privacy: Record<"bg" | "en", LegalDoc> = {
   bg: {
     title: "Политика за поверителност",
-    updated: "В сила от 28.11.2026",
+    updated: "В сила от 29.11.2026",
     sections: [
       {
         h: "1. Кой обработва данните ви",
@@ -75,8 +75,8 @@ export const privacy: Record<"bg" | "en", LegalDoc> = {
       {
         h: "5. Колко дълго пазим данните",
         ul: [
-          "Запитванията и кореспонденцията - до 24 месеца след последния ни контакт, освен ако не станете клиент.",
-          "Ако станете клиент - за срока на договора и за сроковете, които изисква законът (например счетоводните).",
+          "Запитванията и кореспонденцията, от които не е последвал договор - до 12 месеца след последния ни контакт, след което ги изтриваме.",
+          "Ако станете клиент - за срока на договора и 5 години след прекратяването му (общата давност за претенции), а счетоводните документи - толкова, колкото изисква Законът за счетоводството.",
           "Техническата история на автоматизациите на нашия сървър се изтрива автоматично след 14 дни.",
         ],
       },
@@ -98,7 +98,7 @@ export const privacy: Record<"bg" | "en", LegalDoc> = {
   },
   en: {
     title: "Privacy policy",
-    updated: "Effective 28 November 2026",
+    updated: "Effective 29 November 2026",
     sections: [
       {
         h: "1. Who processes your data",
@@ -147,8 +147,8 @@ export const privacy: Record<"bg" | "en", LegalDoc> = {
       {
         h: "5. How long we keep data",
         ul: [
-          "Inquiries and correspondence - up to 24 months after our last contact, unless you become a client.",
-          "If you become a client - for the term of the contract and the periods required by law (e.g. accounting).",
+          "Inquiries and correspondence that do not lead to a contract - up to 12 months after our last contact, then we delete them.",
+          "If you become a client - for the term of the contract and 5 years after it ends (the general limitation period for claims); accounting documents for as long as the Accountancy Act requires.",
           "The technical run history of the automations on our server is deleted automatically after 14 days.",
         ],
       },

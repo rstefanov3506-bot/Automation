@@ -258,7 +258,7 @@ export const content = {
     },
     pricing: {
       title: "Пакети",
-      subtitle: "Build такса еднократно + месечна поддръжка.",
+      subtitle: "Build такса еднократно + месечна поддръжка. Цените са крайни, не начисляваме ДДС.",
       tiers: [
         {
           name: "Starter",
@@ -274,7 +274,7 @@ export const content = {
           build: "499 €",
           monthly: "99 €/мес",
           features: [
-            "3 автоматизации",
+            "2 автоматизации",
             "+ 1 бонус автоматизация",
             "Месечен отчет",
           ],
@@ -287,9 +287,11 @@ export const content = {
           build: "999 €",
           monthly: "179 €/мес",
           features: [
-            "5+ автоматизации",
+            "4 автоматизации",
+            "+ 2 бонус автоматизации",
+            "1 custom интеграция включена",
             "Приоритетна поддръжка",
-            "Custom интеграции (add-on)",
+            "Месечен отчет",
           ],
           cta: "Избери Business",
           highlighted: false,
@@ -298,7 +300,7 @@ export const content = {
       ],
       upgradeNote:
         "Започни с по-малък пакет и надгради, когато видиш резултат: по всяко време можеш да минеш на по-голям пакет или да добавиш автоматизация към текущия.",
-      addonNote: "Интеграции със специфични системи — add-on от 399 €, след проверка на достъпа.",
+      addonNote: "Допълнителни интеграции със специфични системи — add-on от 399 €, след проверка на достъпа.",
     },
     contact: {
       title: "Готов за автоматизация?",
@@ -599,7 +601,7 @@ export const content = {
     },
     pricing: {
       title: "Pricing",
-      subtitle: "One-time build fee + monthly support.",
+      subtitle: "One-time build fee + monthly support. Prices are final, no VAT is charged.",
       tiers: [
         {
           name: "Starter",
@@ -615,7 +617,7 @@ export const content = {
           build: "€499",
           monthly: "€99/mo",
           features: [
-            "3 automations",
+            "2 automations",
             "+ 1 bonus automation",
             "Monthly report",
           ],
@@ -628,9 +630,11 @@ export const content = {
           build: "€999",
           monthly: "€179/mo",
           features: [
-            "5+ automations",
+            "4 automations",
+            "+ 2 bonus automations",
+            "1 custom integration included",
             "Priority support",
-            "Custom integrations (add-on)",
+            "Monthly report",
           ],
           cta: "Choose Business",
           highlighted: false,
@@ -639,7 +643,7 @@ export const content = {
       ],
       upgradeNote:
         "Start small and grow when you see results: you can move to a bigger package or add an automation to your current one at any time.",
-      addonNote: "Integrations with specific systems — add-on from €399, after checking access.",
+      addonNote: "Additional integrations with specific systems — add-on from €399, after checking access.",
     },
     contact: {
       title: "Ready to automate?",

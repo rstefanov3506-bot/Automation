@@ -18,7 +18,7 @@ function cookieRows(locale: "bg" | "en") {
 export const terms: Record<"bg" | "en", LegalDoc> = {
   bg: {
     title: "Общи условия",
-    updated: "В сила от 28.11.2026",
+    updated: "В сила от 29.11.2026",
     sections: [
       {
         h: "1. Информация за търговеца",
@@ -58,7 +58,8 @@ export const terms: Record<"bg" | "en", LegalDoc> = {
         ul: [
           "Цените на сайта са в евро. Всеки пакет включва еднократна такса за изграждане и месечна такса за поддръжка, наблюдение, корекции и месечен отчет.",
           "По всяко време можете да преминете към по-голям пакет или да добавите автоматизация към текущия. Условията на промяната се уговарят писмено.",
-          "Окончателната цена, данъците и начинът на плащане се посочват в предложението и договора.",
+          "Цените на сайта са крайни. РУВЕСА ЕООД е регистрирано по ДДС само по чл. 97а от ЗДДС (услуги с друга държава от ЕС), затова върху услугите за клиенти в България не начисляваме ДДС. За фирми от друга държава в ЕС фактурираме без ДДС с обратно начисляване (reverse charge).",
+          "Окончателната цена и начинът на плащане се посочват в предложението и договора.",
           "Интеграции със специфични системи се оценяват отделно, след проверка на достъпа до тях.",
         ],
       },
@@ -101,7 +102,7 @@ export const terms: Record<"bg" | "en", LegalDoc> = {
   },
   en: {
     title: "Terms of use",
-    updated: "Effective 28 November 2026",
+    updated: "Effective 29 November 2026",
     sections: [
       {
         h: "1. About us",
@@ -141,7 +142,8 @@ export const terms: Record<"bg" | "en", LegalDoc> = {
         ul: [
           "Prices on the site are in euro. Each package has a one-time build fee and a monthly fee for support, monitoring, fixes and a monthly report.",
           "You can move to a bigger package or add an automation to your current one at any time. The terms of the change are agreed in writing.",
-          "The final price, taxes and payment method are set out in the proposal and the contract.",
+          "Prices on the site are final. RUVESA EOOD is VAT-registered only under Art. 97a of the Bulgarian VAT Act (services with other EU member states), so no VAT is charged on services to clients in Bulgaria. Businesses in another EU member state are invoiced without VAT under the reverse charge mechanism.",
+          "The final price and payment method are set out in the proposal and the contract.",
           "Integrations with specific systems are quoted separately, after checking access to them.",
         ],
       },
