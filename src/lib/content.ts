@@ -258,7 +258,7 @@ export const content = {
     },
     pricing: {
       title: "Пакети",
-      subtitle: "Build такса еднократно + месечна поддръжка. Цените са крайни, не начисляваме ДДС.",
+      subtitle: "Build такса еднократно + месечна поддръжка. Без дългосрочен договор - плащаш месец за месец. Цените са крайни, не начисляваме ДДС.",
       tiers: [
         {
           name: "Starter",
@@ -601,7 +601,7 @@ export const content = {
     },
     pricing: {
       title: "Pricing",
-      subtitle: "One-time build fee + monthly support. Prices are final, no VAT is charged.",
+      subtitle: "One-time build fee + monthly support. No long-term contract - you pay month to month. Prices are final, no VAT is charged.",
       tiers: [
         {
           name: "Starter",

@@ -57,6 +57,7 @@ export const terms: Record<"bg" | "en", LegalDoc> = {
         h: "5. Пакети и цени",
         ul: [
           "Цените на сайта са в евро. Всеки пакет включва еднократна такса за изграждане и месечна такса за поддръжка, наблюдение, корекции и месечен отчет.",
+          "Без дългосрочен ангажимент: месечната поддръжка се плаща месец за месец. Срокът на предизвестие при прекратяване се посочва в договора.",
           "По всяко време можете да преминете към по-голям пакет или да добавите автоматизация към текущия. Условията на промяната се уговарят писмено.",
           "Цените на сайта са крайни. РУВЕСА ЕООД е регистрирано по ДДС само по чл. 97а от ЗДДС (услуги с друга държава от ЕС), затова върху услугите за клиенти в България не начисляваме ДДС. За фирми от друга държава в ЕС фактурираме без ДДС с обратно начисляване (reverse charge).",
           "Окончателната цена и начинът на плащане се посочват в предложението и договора.",
@@ -141,6 +142,7 @@ export const terms: Record<"bg" | "en", LegalDoc> = {
         h: "5. Packages and prices",
         ul: [
           "Prices on the site are in euro. Each package has a one-time build fee and a monthly fee for support, monitoring, fixes and a monthly report.",
+          "No long-term commitment: monthly support is paid month to month. The notice period for termination is set in the contract.",
           "You can move to a bigger package or add an automation to your current one at any time. The terms of the change are agreed in writing.",
           "Prices on the site are final. RUVESA EOOD is VAT-registered only under Art. 97a of the Bulgarian VAT Act (services with other EU member states), so no VAT is charged on services to clients in Bulgaria. Businesses in another EU member state are invoiced without VAT under the reverse charge mechanism.",
           "The final price and payment method are set out in the proposal and the contract.",
