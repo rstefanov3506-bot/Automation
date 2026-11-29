@@ -59,7 +59,8 @@ export const privacy: Record<"bg" | "en", LegalDoc> = {
           "Използваме доставчици, които обработват данни от наше име и по наши указания:",
         ],
         ul: [
-          "Hostinger - хостинг на сайта;",
+          "Hostinger - хостинг на сайта и на системата, в която водим запитванията (CRM);",
+          "Neon - базата данни на тази система (сървъри във Франкфурт, Германия);",
           "Cloudflare - DNS, проверка срещу спам (Turnstile), пренасочване на имейли към нашата поща и защитена връзка до нашия сървър;",
           "Google - таблицата, в която записваме запитванията, и пощенската ни кутия;",
           "Brevo - изпращане на имейли от hello@noxlytics.com, включително автоматичното потвърждение за получено запитване;",
@@ -131,7 +132,8 @@ export const privacy: Record<"bg" | "en", LegalDoc> = {
         h: "4. Who else receives the data",
         p: ["We use providers that process data on our behalf and on our instructions:"],
         ul: [
-          "Hostinger - website hosting;",
+          "Hostinger - hosting of the website and of the system where we manage inquiries (CRM);",
+          "Neon - the database of that system (servers in Frankfurt, Germany);",
           "Cloudflare - DNS, spam check (Turnstile), forwarding email to our mailbox and a secure connection to our server;",
           "Google - the spreadsheet where we log inquiries, and our mailbox;",
           "Brevo - sending email from hello@noxlytics.com, including the automatic confirmation that we received your inquiry;",
