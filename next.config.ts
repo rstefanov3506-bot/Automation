@@ -7,21 +7,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Admin dashboard: never indexed, never cached by a proxy/browser.
-        source: "/admin/:path*",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-          { key: "Cache-Control", value: "no-store" },
-        ],
-      },
-      {
-        source: "/admin",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-          { key: "Cache-Control", value: "no-store" },
-        ],
-      },
-      {
         source: "/:path*",
         headers: [
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },

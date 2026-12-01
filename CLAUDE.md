@@ -326,6 +326,10 @@ CSS custom properties, redefined under `.dark`:
 
 ## History (chronological, most recent first)
 
+- **/admin removed (2026-12-01, Rumen):** the site's internal run_log dashboard
+  (password + TOTP, Neon role site_reader, `postgres` dependency) is gone -
+  the client dashboard `/automations` in the CRM (app.noxlytics.com) replaces
+  it. The site no longer talks to Neon at all. Don't bring it back.
 - **Contact form is real now (2026-11-25):** `ContactForm` POSTs to
   `src/app/api/contact/route.ts` -> honeypot (`website`) -> Cloudflare
   Turnstile verify (`Turnstile.tsx`, explicit render, single-use token reset
