@@ -29,7 +29,7 @@ loader rule in next.config: webpack ignores it and the site ships without CSS.
 
 **Hosting (2026-11-28): Hostinger Business, Node.js Web App** deployed from
 GitHub `main` (auto-deploy on every push, build = `npm run build`). DNS stays in
-Cloudflare: `A @ 46.202.142.109` (DNS only), `www` proxied + Cloudflare redirect
+Cloudflare: `A @ 46.202.142.109` (Proxied since 2026-12-03, SSL Full - switched while chasing Meta's 403; was DNS only, revert is one click), `www` proxied + Cloudflare redirect
 rule www -> apex (301). Env vars live in Hostinger (5: SITE_URL, Turnstile x2,
 n8n webhook URL + secret). Vercel is gone - ignore older Vercel mentions below.
 Hostinger shares the account with Rumen's WordPress sites: never put client
@@ -325,6 +325,15 @@ CSS custom properties, redefined under `.dark`:
   requested again since).
 
 ## History (chronological, most recent first)
+
+- **Meta app pages + robots (2026-12-03):** `/data-deletion` + `/en/data-deletion`
+  (`lib/legal.ts` `dataDeletion`) for the Meta app "Noxlytics Publisher" (n8n
+  posts to our own FB Page). robots.txt keeps `*` on Disallow but gives each
+  Meta crawler (facebookexternalhit, Facebot, meta-externalagent,
+  meta-externalfetcher) its own `Allow: /` group. Meta's Sharing Debugger
+  reported 403 for every URL, even /robots.txt, while origin and Cloudflare
+  served 200 - that 403 is Meta's own robots verdict, and Meta caches
+  robots.txt, so changes show up there with a delay.
 
 - **/admin removed (2026-12-01, Rumen):** the site's internal run_log dashboard
   (password + TOTP, Neon role site_reader, `postgres` dependency) is gone -
