@@ -268,3 +268,56 @@ export const cookiePolicy: Record<"bg" | "en", LegalDoc> = {
     ],
   },
 };
+
+// Data deletion instructions. Required by Meta for the "Noxlytics Publisher"
+// app (posts to our own Facebook Page from n8n). The app does not log anyone
+// in and stores no Facebook user data, so the page explains that and how to
+// ask for deletion of anything else we hold.
+export const dataDeletion: Record<"bg" | "en", LegalDoc> = {
+  bg: {
+    title: "Изтриване на данни",
+    updated: "В сила от 03.12.2026",
+    sections: [
+      {
+        h: "1. Приложението Noxlytics Publisher",
+        p: [
+          "Noxlytics Publisher е наше вътрешно приложение във Facebook. С него публикуваме съдържание само в собствените си Facebook страници. То не предлага вход с Facebook и не събира и не съхранява данни за потребители на Facebook.",
+        ],
+      },
+      {
+        h: "2. Как да поискате изтриване",
+        p: [
+          `Ако смятате, че съхраняваме ваши лични данни (например от запитване през сайта или от кореспонденция), пишете ни на ${company.email} с тема „Изтриване на данни“. Посочете имейла или името, с които сте се свързали с нас.`,
+          "Изтриваме данните до 30 дни и потвърждаваме по имейл. Документи, които сме длъжни да пазим по закон (например счетоводни), се пазят до изтичане на законовия срок.",
+        ],
+      },
+      {
+        h: "3. Повече информация",
+        p: [`Подробности за обработването на данни: Политика за поверителност (/privacy). Администратор: ${company.name}, ЕИК ${company.eik}, ${company.address}.`],
+      },
+    ],
+  },
+  en: {
+    title: "Data deletion",
+    updated: "Effective 3 December 2026",
+    sections: [
+      {
+        h: "1. The Noxlytics Publisher app",
+        p: [
+          "Noxlytics Publisher is our internal Facebook app. We use it only to publish content to our own Facebook Pages. It offers no Facebook Login and does not collect or store any data about Facebook users.",
+        ],
+      },
+      {
+        h: "2. How to request deletion",
+        p: [
+          `If you believe we hold personal data about you (for example from an inquiry sent through this website or from email correspondence), email ${company.email} with the subject "Data deletion" and tell us the email address or name you used to contact us.`,
+          "We delete the data within 30 days and confirm by email. Records we must keep by law (for example accounting documents) are kept until the legal retention period ends.",
+        ],
+      },
+      {
+        h: "3. More information",
+        p: [`How we process data: Privacy policy (/en/privacy). Controller: ${company.nameEn}, company no. ${company.eik}, ${company.addressEn}.`],
+      },
+    ],
+  },
+};
