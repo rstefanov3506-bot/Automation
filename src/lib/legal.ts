@@ -4,7 +4,7 @@
 // in the individual contract + DPA, not here.
 
 import { company, type LegalDoc } from "./privacy";
-import { COOKIES } from "./consent";
+import { ACTIVE_COOKIES } from "./consent";
 
 const cat = {
   bg: { necessary: "Необходими", analytics: "Статистика", marketing: "Реклами" },
@@ -12,7 +12,7 @@ const cat = {
 } as const;
 
 function cookieRows(locale: "bg" | "en") {
-  return COOKIES.map((c) => [c.name, c.provider, c.purpose[locale], c.duration[locale], cat[locale][c.category]]);
+  return ACTIVE_COOKIES.map((c) => [c.name, c.provider, c.purpose[locale], c.duration[locale], cat[locale][c.category]]);
 }
 
 export const terms: Record<"bg" | "en", LegalDoc> = {
@@ -191,7 +191,7 @@ export const terms: Record<"bg" | "en", LegalDoc> = {
 export const cookiePolicy: Record<"bg" | "en", LegalDoc> = {
   bg: {
     title: "Политика за бисквитки",
-    updated: "В сила от 28.11.2026",
+    updated: "В сила от 08.12.2026",
     sections: [
       {
         h: "1. Какво са бисквитките",
@@ -204,10 +204,9 @@ export const cookiePolicy: Record<"bg" | "en", LegalDoc> = {
         ul: [
           "Необходими - за да работи сайтът и да е защитен. Не изискват съгласие и не ни дават информация за вас.",
           "Статистика (Google Analytics) - само с ваше съгласие.",
-          "Реклами (Google Ads, Meta Pixel) - само с ваше съгласие.",
         ],
         after: [
-          "Докато не изберете в банера, не зареждаме Google Tag Manager, Google Analytics, Google Ads или Meta Pixel и не се записват техни бисквитки. Ако откажете, те не се зареждат изобщо.",
+          "Докато не изберете в банера, не зареждаме Google Tag Manager и Google Analytics и не се записват техни бисквитки. Ако откажете, те не се зареждат изобщо. Не използваме рекламни бисквитки (Google Ads, Meta Pixel).",
         ],
       },
       {
@@ -231,7 +230,7 @@ export const cookiePolicy: Record<"bg" | "en", LegalDoc> = {
   },
   en: {
     title: "Cookie policy",
-    updated: "Effective 28 November 2026",
+    updated: "Effective 8 December 2026",
     sections: [
       {
         h: "1. What cookies are",
@@ -244,10 +243,9 @@ export const cookiePolicy: Record<"bg" | "en", LegalDoc> = {
         ul: [
           "Necessary - to make the site work and keep it secure. They need no consent and tell us nothing about you.",
           "Statistics (Google Analytics) - only with your consent.",
-          "Advertising (Google Ads, Meta Pixel) - only with your consent.",
         ],
         after: [
-          "Until you choose in the banner, we don't load Google Tag Manager, Google Analytics, Google Ads or the Meta Pixel and none of their cookies are set. If you refuse, they are not loaded at all.",
+          "Until you choose in the banner, we don't load Google Tag Manager or Google Analytics and none of their cookies are set. If you refuse, they are not loaded at all. We don't use advertising cookies (Google Ads, Meta Pixel).",
         ],
       },
       {

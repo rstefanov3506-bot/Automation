@@ -7,6 +7,7 @@ import {
   CONSENT_MAX_AGE_DAYS,
   CONSENT_VERSION,
   GTM_ID,
+  MARKETING_ENABLED,
   OPEN_CONSENT_EVENT,
   type ConsentChoice,
 } from "@/lib/consent";
@@ -22,7 +23,9 @@ declare global {
 const copy = {
   bg: {
     title: "Бисквитки",
-    text: "Използваме необходими настройки, за да работи сайтът. Със съгласието ви ползваме и Google Analytics за статистика, и Google Ads и Meta за измерване на рекламите. Без съгласие тези инструменти не се зареждат.",
+    text: MARKETING_ENABLED
+      ? "Използваме необходими настройки, за да работи сайтът. Със съгласието ви ползваме и Google Analytics за статистика, и Google Ads и Meta за измерване на рекламите. Без съгласие тези инструменти не се зареждат."
+      : "Използваме необходими настройки, за да работи сайтът. Със съгласието ви ползваме и Google Analytics за статистика на посещенията. Без съгласие той не се зарежда.",
     policy: "Политика за бисквитки",
     accept: "Приемам всички",
     reject: "Отказвам",
@@ -38,7 +41,9 @@ const copy = {
   },
   en: {
     title: "Cookies",
-    text: "We use necessary settings to make the site work. With your consent we also use Google Analytics for statistics, and Google Ads and Meta to measure our ads. Without consent these tools are not loaded.",
+    text: MARKETING_ENABLED
+      ? "We use necessary settings to make the site work. With your consent we also use Google Analytics for statistics, and Google Ads and Meta to measure our ads. Without consent these tools are not loaded."
+      : "We use necessary settings to make the site work. With your consent we also use Google Analytics for visit statistics. Without consent it is not loaded.",
     policy: "Cookie policy",
     accept: "Accept all",
     reject: "Reject",
@@ -90,14 +95,14 @@ export default function ConsentBanner({ locale }: { locale: Locale }) {
     const c = readChoice();
     if (c) {
       setAnalytics(c.a);
-      setMarketing(c.m);
+      setMarketing(MARKETING_ENABLED && c.m);
     } else {
       setOpen(true);
     }
     const reopen = () => {
       const cur = readChoice();
       setAnalytics(cur?.a ?? false);
-      setMarketing(cur?.m ?? false);
+      setMarketing(MARKETING_ENABLED && (cur?.m ?? false));
       setDetails(true);
       setOpen(true);
     };
@@ -109,6 +114,7 @@ export default function ConsentBanner({ locale }: { locale: Locale }) {
 
   function save(a: boolean, m: boolean) {
     const prev = readChoice();
+    m = MARKETING_ENABLED && m;
     const choice: ConsentChoice = { v: CONSENT_VERSION, a, m, t: new Date().toISOString() };
     try {
       localStorage.setItem(CONSENT_KEY, JSON.stringify(choice));
@@ -171,6 +177,7 @@ export default function ConsentBanner({ locale }: { locale: Locale }) {
               <span className="block text-muted">{t.analyticsDesc}</span>
             </span>
           </label>
+          {MARKETING_ENABLED && (
           <label className="flex cursor-pointer items-start gap-3">
             <input
               type="checkbox"
@@ -183,6 +190,7 @@ export default function ConsentBanner({ locale }: { locale: Locale }) {
               <span className="block text-muted">{t.marketingDesc}</span>
             </span>
           </label>
+          )}
         </div>
       )}
 

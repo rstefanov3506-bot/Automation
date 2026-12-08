@@ -21,6 +21,14 @@ export const CONSENT_VERSION = 1;
 export const CONSENT_MAX_AGE_DAYS = 365;
 export const OPEN_CONSENT_EVENT = "nox:open-consent";
 
+// Advertising tags (Google Ads, Meta Pixel) are not in GTM yet (2026-12-08:
+// only GA4). While this is false the banner offers statistics only, the
+// policies don't name ad tools, ad_storage stays denied and the marketing
+// rows below are hidden from the cookie table. When an ad tag is added in GTM:
+// set this to true, bump CONSENT_VERSION (so everyone is asked again) and
+// restore the advertising lines in lib/legal.ts and lib/privacy.ts.
+export const MARKETING_ENABLED = false;
+
 export type ConsentChoice = { v: number; a: boolean; m: boolean; t: string };
 
 type Row = {
@@ -86,6 +94,10 @@ export const COOKIES: Row[] = [
   },
 ];
 
+export const ACTIVE_COOKIES: Row[] = COOKIES.filter(
+  (c) => MARKETING_ENABLED || c.category !== "marketing",
+);
+
 // Inline <head> script: runs before anything else. Sets Consent Mode v2
 // defaults to denied and, if a valid earlier choice exists, applies it and
 // loads GTM straight away. Also exposes window.noxLoadGtm for the banner.
@@ -113,12 +125,12 @@ export function consentInitScript(): string {
     var c = JSON.parse(localStorage.getItem('${CONSENT_KEY}') || 'null');
     var fresh = c && c.v === ${CONSENT_VERSION} && (Date.now() - Date.parse(c.t)) < ${CONSENT_MAX_AGE_DAYS} * 864e5;
     if (fresh) {
-      var m = c.m ? 'granted' : 'denied';
+      var m = (c.m && ${MARKETING_ENABLED}) ? 'granted' : 'denied';
       gtag('consent', 'update', {
         analytics_storage: c.a ? 'granted' : 'denied',
         ad_storage: m, ad_user_data: m, ad_personalization: m
       });
-      if (c.a || c.m) window.noxLoadGtm();
+      if (c.a || (c.m && ${MARKETING_ENABLED})) window.noxLoadGtm();
     }
   } catch (e) {}
 })();
