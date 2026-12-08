@@ -47,7 +47,13 @@ Hostinger (then redeploy). GA4 / Google Ads / Meta Pixel live as tags INSIDE GTM
 analytics_storage or ad_storage in GTM consent settings. When a new tag adds
 cookies, add them to COOKIES. Pages: /terms, /cookies (lib/legal.ts),
 /faq (+FAQPage JSON-LD), /about, /contact (lib/pages.ts), all with /en mirrors;
-`LegalPage` renders privacy/terms/cookies. Company address lives in
+`LegalPage` renders privacy/terms/cookies.
+**IDs (2026-12-08):** GTM account "Noxlytics" 6436220698, container
+`GTM-NM4KN9KB` (v2 published: one Google tag G-7WJ6NKBWWH on
+Initialization - All Pages, requires analytics_storage). GA4 account
+"Noxlytics" 419357844, property noxlytics.com 568290622, web stream
+16506705470, event retention 14 months. Hostinger env
+`NEXT_PUBLIC_GTM_ID=GTM-NM4KN9KB` + redeploy turns banner + GTM on. Company address lives in
 `lib/privacy.ts` `company`. Security headers (HSTS, nosniff, XFO DENY,
 Referrer-Policy, Permissions-Policy, CSP without script-src) in next.config.
 
