@@ -53,7 +53,12 @@ cookies, add them to COOKIES. Pages: /terms, /cookies (lib/legal.ts),
 Initialization - All Pages, requires analytics_storage). GA4 account
 "Noxlytics" 419357844, property noxlytics.com 568290622, web stream
 16506705470, event retention 14 months. Hostinger env
-`NEXT_PUBLIC_GTM_ID=GTM-NM4KN9KB` + redeploy turns banner + GTM on. Company address lives in
+`NEXT_PUBLIC_GTM_ID=GTM-NM4KN9KB` + redeploy turns banner + GTM on.
+`MARKETING_ENABLED=false` (lib/consent.ts, 2026-12-08): banner/policies offer
+statistics only, ad_storage stays denied, ad cookie rows hidden. Adding a
+Google Ads/Meta tag = flip it, bump CONSENT_VERSION, restore ad lines in
+legal.ts/privacy.ts. Live check 08.12: no Google requests before consent,
+GA4 collect + _ga after "accept". Company address lives in
 `lib/privacy.ts` `company`. Security headers (HSTS, nosniff, XFO DENY,
 Referrer-Policy, Permissions-Policy, CSP without script-src) in next.config.
 
